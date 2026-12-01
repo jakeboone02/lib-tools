@@ -1,0 +1,36 @@
+name: Continuous Integration
+on:
+  workflow_call:
+    inputs:
+      codecov:
+        description: Upload coverage to Codecov
+        type: boolean
+        default: true
+      preview:
+        description: Publish preview package to pkg.pr.new
+        type: boolean
+        default: true
+    secrets:
+      CODECOV_TOKEN:
+        required: false
+
+jobs:
+  build:
+    name: Build, test, and lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - run: bun install --frozen-lockfile
+      - run: bunx lib-tools check --ci
+      - if: inputs.codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      - if: inputs.preview
+        run: bunx lib-tools preview

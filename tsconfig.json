@@ -1,0 +1,12 @@
+{
+  "extends": "./configs/tsconfig.base.json",
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["ESNext"],
+    "types": ["bun"],
+    "isolatedDeclarations": false,
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["bin", "configs", "typedoc", "*.mts"]
+}

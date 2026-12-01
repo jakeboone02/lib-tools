@@ -1,0 +1,62 @@
+{
+  "name": "@jakeboone02/lib-tools",
+  "author": "Jake Boone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Shared configs, CI workflows, and check scripts for jakeboone02's libraries",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jakeboone02/lib-tools.git"
+  },
+  "bin": {
+    "lib-tools": "./bin/lib-tools.ts"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./tsconfig.base.json": "./configs/tsconfig.base.json",
+    "./oxlint.json": "./configs/oxlint.json",
+    "./oxfmt": {
+      "types": "./configs/oxfmt.d.mts",
+      "default": "./configs/oxfmt.mjs"
+    },
+    "./typedoc-plugin-ga": "./typedoc/plugin-ga.mjs",
+    "./typedoc-plugin-strip-readme-h1": "./typedoc/plugin-strip-readme-h1.mjs"
+  },
+  "files": [
+    "bin",
+    "configs",
+    "typedoc"
+  ],
+  "scripts": {
+    "lint": "oxlint",
+    "fmt": "oxfmt",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "pkg-pr-new": "^0.0.95",
+    "publint": "^0.3.25"
+  },
+  "peerDependencies": {
+    "oxfmt": ">=0.79",
+    "typedoc": ">=0.28"
+  },
+  "peerDependenciesMeta": {
+    "oxfmt": {
+      "optional": true
+    },
+    "typedoc": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for jakeboone02's libraries",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommitsDisabled",
+    "schedule:weekly"
+  ],
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "One PR for all non-major devDeps",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "devDependencies (non-major)"
+    },
+    {
+      "description": "oxc tools release in lockstep",
+      "matchPackageNames": ["oxfmt", "oxlint", "oxlint-tsgolint"],
+      "groupName": "oxc"
+    },
+    {
+      "description": "Native TS preview publishes nightly; monthly is plenty",
+      "matchPackageNames": ["@typescript/native-preview"],
+      "schedule": ["* 0-5 1 * *"]
+    },
+    {
+      "description": "One PR for all GitHub Actions, incl. lib-tools reusable workflows",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Sibling libs: runtime deps get their own PRs, never grouped",
+      "matchPackageNames": ["numeric-quantity", "format-quantity", "parse-ingredient"],
+      "matchDepTypes": ["dependencies"],
+      "groupName": null
+    }
+  ]
+}

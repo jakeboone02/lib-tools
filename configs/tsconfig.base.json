@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "types": ["bun", "web"],
+    "isolatedModules": true,
+    "isolatedDeclarations": true,
+    "declaration": true,
+    "sourceMap": true,
+    "strict": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  }
+}

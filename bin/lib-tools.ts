@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 interface Config {
@@ -33,11 +34,33 @@ const run = (label: string, cmd: string[]): void => {
 
 // Aux tools are lib-tools deps, so their bins aren't linked into the consumer's node_modules/.bin
 const binPath = (name: string, bin = name): string => {
-  const pkgJsonPath = Bun.resolveSync(`${name}/package.json`, import.meta.dir);
-  const { bin: bins } = require(pkgJsonPath) as { bin: string | Record<string, string> };
-  const rel = typeof bins === 'string' ? bins : bins[bin];
+  // `<name>/package.json` may not be exported (e.g. publint); fall back to entry, walk up to pkg root
+  try {
+    const p = Bun.resolveSync(`${name}/package.json`, import.meta.dir);
+    return binFrom(dirname(p), require(p), name, bin);
+  } catch {}
+  let dir = dirname(Bun.resolveSync(name, import.meta.dir));
+  while (true) {
+    const p = join(dir, 'package.json');
+    if (existsSync(p)) {
+      const pkgJson = require(p);
+      if (pkgJson.name === name) return binFrom(dir, pkgJson, name, bin);
+    }
+    const parent = dirname(dir);
+    if (parent === dir) return fail(`Can't locate package root for ${name}`);
+    dir = parent;
+  }
+};
+
+const binFrom = (
+  dir: string,
+  { bin: bins }: { bin?: string | Record<string, string> },
+  name: string,
+  bin: string,
+): string => {
+  const rel = typeof bins === 'string' ? bins : bins?.[bin];
   if (!rel) return fail(`No bin "${bin}" in ${name}`);
-  return join(dirname(pkgJsonPath), rel);
+  return join(dir, rel);
 };
 
 const runBin = (label: string, name: string, args: string[], bin?: string): void =>

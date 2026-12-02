@@ -20,7 +20,7 @@ jobs:
         run: bunx lib-tools verify-release-tag
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: 24
+          node-version: 26
           registry-url: https://registry.npmjs.org
       - run: bunx lib-tools check --ci
       # npm trusted publishing (OIDC) matches the *caller* workflow filename, i.e. publish.yml

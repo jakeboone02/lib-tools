@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "pkg-pr-new": "^0.0.95",
+    "pkg-pr-new": "^0.0.96",
     "publint": "^0.3.25"
   },
   "peerDependencies": {
